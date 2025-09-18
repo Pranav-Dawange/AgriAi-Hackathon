@@ -1,0 +1,71 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Agricultural theme variables */
+:root {
+  --bg: 244 247 240; /* sage-50 */
+  --fg: 17 24 39;
+  --accent: 118 158 79; /* sage-500 */
+  --card-bg: 254 253 250; /* Warm white */
+  --border: 207 224 187; /* sage-200 */
+}
+
+.dark {
+  --bg: 51 67 38; /* sage-900 */
+  --fg: 244 247 240;
+  --accent: 145 181 106; /* sage-400 */
+  --card-bg: 59 80 41; /* sage-800 */
+  --border: 72 98 49; /* sage-700 */
+}
+
+body {
+  background: linear-gradient(135deg, rgb(var(--bg)) 0%, rgb(230 239 220) 100%);
+  color: rgb(var(--fg));
+  font-family: 'Inter', system-ui, sans-serif;
+  min-height: 100vh;
+}
+
+/* Agricultural patterns and textures */
+.ag-pattern {
+  background-image: 
+    radial-gradient(circle at 2px 2px, rgba(118, 158, 79, 0.1) 1px, transparent 0);
+  background-size: 20px 20px;
+}
+
+.grain-texture {
+  background-image: 
+    radial-gradient(circle at 1px 1px, rgba(180, 156, 120, 0.15) 1px, transparent 0);
+  background-size: 12px 12px;
+}
+
+/* Custom scrollbar with agricultural theme */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgb(var(--card-bg));
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--accent));
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(var(--accent), 0.8);
+}
+
+/* Agricultural button styles */
+.btn-farm {
+  @apply bg-sage-600 hover:bg-sage-700 text-white font-semibold py-3 px-6 rounded-xl transition-all duration-200 shadow-sm hover:shadow-md;
+}
+
+.btn-harvest {
+  @apply bg-harvest-500 hover:bg-harvest-600 text-white font-semibold py-3 px-6 rounded-xl transition-all duration-200 shadow-sm hover:shadow-md;
+}
+
+.card-farm {
+  @apply bg-white/90 dark:bg-sage-800/90 backdrop-blur rounded-2xl shadow-sm ring-1 ring-sage-200/50 dark:ring-sage-700/50;
+}
